@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="style.css">
+  <title>Wetter & Zeit</title>
+</head>
+<body>
+  <main class="panel">
+    <button id="close" class="close" aria-label="Close">×</button>
+    <p class="eyebrow" data-i18n="eyebrow">SERVER MANAGEMENT</p>
+    <h1 data-i18n="title">Weather &amp; Time</h1>
+    <p class="subtitle" data-i18n="subtitle">Changes are synced to all players.</p>
+
+    <label for="locale" data-i18n="language">Language</label>
+    <select id="locale"><option value="de">Deutsch</option><option value="en">English</option></select>
+
+    <label for="theme" data-i18n="theme">Theme</label>
+    <select id="theme"><option value="dark">Dark</option><option value="light">Light</option></select>
+
+    <label for="weather" data-i18n="weather">Weather</label>
+    <select id="weather"></select>
+
+    <div class="toggles">
+      <label class="toggle"><input id="weather-frozen" type="checkbox"><span class="switch"></span><span data-i18n="freezeWeather">Freeze weather</span></label>
+      <label class="toggle"><input id="time-frozen" type="checkbox"><span class="switch"></span><span data-i18n="stopTime">Stop time</span></label>
+    </div>
+
+    <div class="time-header">
+      <label for="hour" data-i18n="time">Time</label>
+      <output id="time-display">12:00</output>
+    </div>
+    <div class="time-controls">
+      <input id="hour" type="range" min="0" max="23" value="12">
+      <input id="minute" type="range" min="0" max="59" value="0">
+    </div>
+    <div class="range-labels"><span data-i18n="hour">Hour</span><span data-i18n="minute">Minute</span></div>
+
+    <button id="save" class="save" data-i18n="apply">Apply changes</button>
+    <p class="hint" data-i18n="hint">ESC to close</p>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
